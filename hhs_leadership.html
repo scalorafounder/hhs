@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenneth C. Wong, MBA, FACHE — Health Hub Strategies</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0B1F3A;--teal:#0E7C6B;--teal-light:#12A08A;--teal-pale:#E8F5F2;--teal-glow:#4ECDB4;--white:#FFFFFF;--off:#F8F9FA;--g100:#F2F4F7;--g200:#E4E7EC;--g400:#98A2B3;--g600:#475467;--g800:#1D2939;--text:#101828;--muted:#667085;--fd:'Sora',sans-serif;--fb:'DM Sans',sans-serif;--max:1160px;--r:12px;--rl:20px}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--g200)}
+.nav-logo{font-family:var(--fd);font-weight:600;font-size:15px;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:10px}
+.nav-mark{width:32px;height:32px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.nav-mark span{color:#fff;font-weight:700;font-size:13px}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:14px;color:var(--g600);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--navy)}
+.nav-cta{background:var(--teal)!important;color:#fff!important;padding:10px 22px;border-radius:8px;font-weight:500!important}
+.hero{padding:160px 40px 0;background:var(--navy);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(14,124,107,0.15) 0%,transparent 60%);pointer-events:none}
+.hero-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:80px;align-items:end}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-glow);margin-bottom:14px}
+.hero-name{font-family:var(--fd);font-size:clamp(32px,4vw,52px);font-weight:600;line-height:1.08;letter-spacing:-.03em;color:#fff;margin-bottom:12px;opacity:0;transform:translateY(20px);animation:fadeUp .7s .2s forwards}
+.hero-title{font-size:18px;font-weight:300;color:var(--teal-glow);margin-bottom:20px;opacity:0;transform:translateY(16px);animation:fadeUp .6s .3s forwards}
+.hero-tagline{font-size:17px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.7;max-width:600px;opacity:0;transform:translateY(16px);animation:fadeUp .6s .4s forwards}
+.hero-img-wrap{position:relative;opacity:0;transform:translateY(20px);animation:fadeUp .8s .3s forwards}
+.hero-img{background:rgba(255,255,255,0.06);border-radius:var(--rl) var(--rl) 0 0;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:rgba(255,255,255,0.3);font-size:13px;border:1px solid rgba(255,255,255,0.08);border-bottom:none}
+.hero-img svg{width:56px;height:56px;color:rgba(255,255,255,0.15)}
+section{padding:100px 40px}
+.si{max-width:var(--max);margin:0 auto}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal-l{opacity:0;transform:translateX(-20px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal-r{opacity:0;transform:translateX(20px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.visible{opacity:1!important;transform:none!important}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+.profile-sec{background:var(--white)}
+.profile-grid{display:grid;grid-template-columns:1fr 360px;gap:80px;align-items:start}
+.bio-paras p{font-size:16px;font-weight:300;color:var(--muted);line-height:1.85;margin-bottom:22px}
+.bio-paras p:last-child{margin-bottom:0}
+.why-card{background:var(--off);border:1px solid var(--g200);border-radius:var(--rl);padding:36px;border-top:3px solid var(--teal);position:sticky;top:100px}
+.why-card h3{font-family:var(--fd);font-size:17px;font-weight:600;color:var(--navy);margin-bottom:24px}
+.why-list{list-style:none;display:flex;flex-direction:column;gap:0}
+.why-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--g200)}
+.why-item:last-child{border-bottom:none}
+.why-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;flex-shrink:0;margin-top:6px}
+.why-text{font-size:13px;font-weight:400;color:var(--g800);line-height:1.55}
+.highlights-sec{background:var(--navy);padding:80px 40px}
+.highlights-inner{max-width:var(--max);margin:0 auto}
+.highlights-inner .eyebrow{color:var(--teal-glow)}
+.highlights-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:rgba(255,255,255,0.08);border-radius:var(--rl);overflow:hidden;margin-top:40px}
+.hl-item{background:rgba(255,255,255,0.04);padding:32px 24px;transition:background .2s}
+.hl-item:hover{background:rgba(78,205,180,0.1)}
+.hl-val{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--teal-glow);letter-spacing:-.02em;line-height:1;margin-bottom:8px}
+.hl-label{font-size:13px;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.45}
+.cta-sec{background:var(--teal-pale);padding:80px 40px}
+.cta-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:60px}
+.cta-inner h2{font-family:var(--fd);font-size:26px;font-weight:600;color:var(--navy);margin-bottom:8px;letter-spacing:-.02em}
+.cta-inner p{font-size:15px;font-weight:300;color:var(--muted);max-width:500px;line-height:1.65}
+.btn-navy{background:var(--navy);color:#fff;padding:14px 32px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:10px;font-family:var(--fb);white-space:nowrap;flex-shrink:0}
+.btn-navy:hover{background:var(--teal);transform:translateY(-2px)}
+footer{background:#070F1C;padding:56px 40px 36px}
+.footer-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.footer-brand{font-family:var(--fd);font-size:13px;font-weight:500;color:rgba(255,255,255,0.55)}
+.footer-nav{display:flex;gap:24px;list-style:none}
+.footer-nav a{font-size:13px;color:rgba(255,255,255,0.3);text-decoration:none;transition:color .2s}
+.footer-nav a:hover{color:rgba(255,255,255,0.7)}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.18);width:100%;margin-top:28px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.07)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/index.html" class="nav-logo"><div class="nav-mark"><span>HH</span></div>Health Hub Strategies</a>
+  <ul class="nav-links">
+    <li><a href="/hhs_about.html">About</a></li><li><a href="/hhs_services.html">Services</a></li><li><a href="/hhs_leadership.html">Leadership</a></li><li><a href="/hhs_insights.html">Insights</a></li>
+    <li><a href="/hhs_contact.html" class="nav-cta">Schedule a Conversation</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Leadership</div>
+      <h2 class="hero-name">Kenneth C. Wong, MBA, FACHE</h2>
+      <div class="hero-title">Founder and CEO, Health Hub Strategies</div>
+      <p class="hero-tagline">A healthcare strategist, educator, and partnership builder with more than 20 years of experience spanning health systems, medical devices, pharmaceuticals, consulting, and academia.</p>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="hero-img">
+        <svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="20" r="12" stroke="currentColor" stroke-width="1.5"/><path d="M6 50c0-12 9-20 22-20s22 8 22 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Add headshot here</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="profile-sec">
+  <div class="si">
+    <div class="profile-grid">
+      <div class="bio-paras reveal-l">
+        <p>Kenneth C. Wong is the Founder and CEO of Health Hub Strategies, a consultancy dedicated to connecting patients, providers, educators, innovators, and community stakeholders to improve health access, collaboration, and outcomes.</p>
+        <p>He brings more than two decades of experience across hospitals and health systems, entrepreneurial consulting, global pharmaceuticals, medical devices, and higher education. Throughout his career, he has worked at the intersection of strategy, business development, marketing, stakeholder engagement, and leadership — helping organizations strengthen their position, build meaningful relationships, and move important initiatives forward.</p>
+        <p>Kenneth has held leadership roles in hospitals, health systems, start-ups, and major global healthcare companies. His background includes strategic planning, physician and stakeholder engagement, market development, communications, business growth, and partnership development. That breadth gives him a distinctive ability to see both the strategic big picture and the relationship-centered work required to make things happen.</p>
+        <p>He is also an educator and frequent speaker who has taught in business school settings, moderated executive healthcare panels, contributed thought leadership content, and worked with professional and industry organizations to elevate dialogue around healthcare innovation, leadership, and access.</p>
+        <p>Kenneth is board-certified in healthcare management as a Fellow of the American College of Healthcare Executives (FACHE). His leadership and service have extended across nonprofit, academic, and professional communities, reinforcing a career defined not only by business experience, but by a commitment to advancing meaningful impact.</p>
+      </div>
+      <div class="why-card reveal-r">
+        <h3>Why Organizations Work with Kenneth</h3>
+        <ul class="why-list">
+          <li class="why-item"><div class="why-dot"></div><div class="why-text">Executive healthcare perspective grounded in real operational and strategic experience</div></li>
+          <li class="why-item"><div class="why-dot"></div><div class="why-text">A track record in market development, relationship-building, communications, and growth</div></li>
+          <li class="why-item"><div class="why-dot"></div><div class="why-text">A cross-sector lens that helps connect healthcare, education, innovation, and community priorities</div></li>
+          <li class="why-item"><div class="why-dot"></div><div class="why-text">A trusted voice in speaking, teaching, panel moderation, and professional leadership settings</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="highlights-sec">
+  <div class="highlights-inner">
+    <div class="eyebrow">Highlights</div>
+    <div class="highlights-grid reveal">
+      <div class="hl-item"><div class="hl-val">20+</div><div class="hl-label">Years in healthcare leadership, consulting, medtech, pharma, and academia</div></div>
+      <div class="hl-item"><div class="hl-val">CEO</div><div class="hl-label">Founder and CEO of Health Hub Strategies</div></div>
+      <div class="hl-item"><div class="hl-val">Faculty</div><div class="hl-label">Adjunct faculty experience in business and healthcare-related topics</div></div>
+      <div class="hl-item"><div class="hl-val">Speaker</div><div class="hl-label">Frequent moderator, speaker, and advisor in healthcare and conference settings</div></div>
+      <div class="hl-item"><div class="hl-val">FACHE</div><div class="hl-label">Fellow of the American College of Healthcare Executives</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-sec">
+  <div class="cta-inner">
+    <div class="reveal-l">
+      <h2>To explore speaking, partnership, advisory, or consulting opportunities, connect with Health Hub Strategies.</h2>
+      <p>Kenneth is available for speaking engagements, executive panel moderation, strategic advisory, and partnership conversations.</p>
+    </div>
+    <a href="/hhs_contact.html" class="btn-navy reveal-r">Partner with Health Hub Strategies →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Health Hub Strategies</div>
+    <ul class="footer-nav"><li><a href="/hhs_about.html">About</a></li><li><a href="/hhs_services.html">Services</a></li><li><a href="/hhs_leadership.html">Leadership</a></li><li><a href="/hhs_insights.html">Insights</a></li><li><a href="/hhs_contact.html">Contact</a></li></ul>
+  </div>
+  <div class="footer-inner"><div class="footer-copy">© 2025 Health Hub Strategies. All rights reserved.</div></div>
+</footer>
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
